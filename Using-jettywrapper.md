@@ -139,7 +139,7 @@ task ci: ['jetty:clean', 'myproj:configure_jetty'] do
     # run the tests
     Rake::Task['spec'].invoke
   end
- raise "test failures: #{error}" if error
+  raise "test failures: #{error}" if error
 end
 ```
 
