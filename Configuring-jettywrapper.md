@@ -85,8 +85,23 @@ task :ci do
 end
 ```
 
-You can see above that you can directly set config values in a hash passed to Jettywrapper, e.g.
+## hash passed to Jettywrapper methood
+
+You can see above that you can directly set config values in a hash passed to a Jettywrapper method, e.g.
+
+```ruby
+jetty_params = Jettywrapper.load_config.merge!({jetty_port: 8983, startup_wait: 15})
+Jettywrapper.start(jetty_params)
+```
+
+To use the rake tasks for this, you may need to set up your `config/jetty.yml` file to look for variables from env:
+
+    default:
+      jetty_port: <%= ENV['JETTY_PORT'] || 8888 %>
+      java_version: ">= 1.7"
+
+and then use those variables at the command line:
 
 ```
-jetty_params.merge!({jetty_port: 8983, startup_wait: 15})
+JETTY_PORT=8983 rake jetty:start
 ```
