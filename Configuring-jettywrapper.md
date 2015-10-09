@@ -1,5 +1,3 @@
-# Configuring jettywrapper
-
 These instructions assume that you want to work with jettywrapper via its rake tasks, so the ruby snippets below are meant to be added to your project's Rakefile, along with `require 'jettywrapper'`.
 
 There are a number of configuration options available, such as which port to use, how long to wait for jetty to start up, where to put the jetty instance, what zip to use as a jetty instance.  The options available are in [lib/jettywrapper.rb](https://github.com/projecthydra/jettywrapper/blob/master/lib/jettywrapper.rb).
@@ -85,7 +83,7 @@ task :ci do
 end
 ```
 
-## hash passed to Jettywrapper methood
+### hash passed to Jettywrapper method
 
 You can see above that you can directly set config values in a hash passed to a Jettywrapper method, e.g.
 
@@ -93,6 +91,8 @@ You can see above that you can directly set config values in a hash passed to a 
 jetty_params = Jettywrapper.load_config.merge!({jetty_port: 8983, startup_wait: 15})
 Jettywrapper.start(jetty_params)
 ```
+
+## command line options
 
 To use the rake tasks for this, you may need to set up your `config/jetty.yml` file to look for variables from env:
 
