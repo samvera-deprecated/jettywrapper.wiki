@@ -47,9 +47,9 @@ $ pkill -f jetty
 ```
 
 
-## what rake tasks are provided by jettywrapper?
+## What rake tasks are provided by jettywrapper?
 
-In your project's rake file, add:
+To use jettywrapper's rake tasks, in your project's Rakefile add:
 
 ```ruby
 require 'jettywrapper'
@@ -63,7 +63,7 @@ rake -T
 
 and you will see a number of rake tasks in the jetty namespace.
 
-## working with the zip file
+## Working with the zip file
 
 Jettywrapper is designed to expect a packaged jetty instance in a zip file with the web services needed by your project.
 
@@ -80,7 +80,7 @@ rake jetty:unzip                        # unzip the downloaded jetty archive
 
 This is often one-time setup for a project using jettywrapper.
 
-## setting up jetty for your project
+## Setting up jetty for your project
 
 In addition to any configuration params you want to indicate to jettywrapper (see [[Configuring jettywrapper]]), you may need to copy project specific configurations to the web services in the jetty instance.
 
@@ -97,7 +97,7 @@ namespace :myproj
 end
 ```
 
-## spinning up jetty
+## Starting jetty
 
 ```
 $ rake jetty:start
@@ -111,7 +111,7 @@ $ rake jetty:restart
 
 but see Gotcha section above.
 
-## stopping jetty
+## Stopping jetty
 
 ```
 $ rake jetty:stop
@@ -119,7 +119,7 @@ $ rake jetty:stop
 
 but see Gotcha section above.
 
-## Wrapping code
+## Wrapping your code
 
 The Jettywrapper.wrap method will start the jetty server before a block of code and stop the server after the block, which is especially useful for automated testing.
 
@@ -143,8 +143,7 @@ task ci: ['jetty:clean', 'myproj:configure_jetty'] do
 end
 ```
 
-
-## resetting Jetty to pristine state
+## Resetting Jetty to pristine state
 
 ```
 $ rake jetty:clean
