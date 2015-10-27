@@ -38,10 +38,10 @@ A common need is for a Solr only jetty, which is available from [blacklight-jett
 ZIP_URL = "https://github.com/projectblacklight/blacklight-jetty/archive/v4.10.4.zip"
 ```
 
-You can also specify a zip file by setting the ENV variable JETTY_ZIP at the command line:
+You can also specify an existing zip file by setting the ENV variable JETTY_ZIP at the command line:
 
 ```
-$ JETTY_ZIP="https://github.com/myorg/my-jetty/archive/v6.6.6.zip" rake jetty:download
+$ JETTY_ZIP="tmp/v6.6.6.zip" rake jetty:download
 ```
 
 
